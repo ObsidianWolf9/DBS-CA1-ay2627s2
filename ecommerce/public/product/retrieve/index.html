@@ -16,6 +16,7 @@
     </div>
     <div class="nav-links">
       <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve" class="nav-link">Products</a>
       <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
       <a href="/review/create" class="nav-link">Write a Review</a>
       <button class="btn-logout" onclick="logout()">Logout</button>
@@ -33,6 +34,8 @@
   <!-- Main Content -->
   <main class="main-content">
 
+    <!-- ===== All products view ===== -->
+    <div id="listView">
     <!-- Search & Filter Bar -->
     <div class="filter-bar">
       <input type="text" id="searchInput" placeholder="🔍  Search products..." class="search-input" oninput="filterProducts()"/>
@@ -78,6 +81,33 @@
       <div class="product-card skeleton"></div>
       <div class="product-card skeleton"></div>
     </div>
+    </div>
+
+    <!-- ===== Single product view (/product/retrieve?id=N) ===== -->
+    <div id="detailView" class="hidden">
+      <a href="/product/retrieve" class="back-link">← Back to all products</a>
+      <div class="detail-card">
+        <h2 class="detail-heading">Retrieve Single Product</h2>
+        <div class="table-scroll">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Name</th><th>Description</th><th>Unit Price</th><th>Country</th>
+                <th>Product Type</th><th>Image</th><th>Manufactured On</th>
+              </tr>
+            </thead>
+            <tbody id="productRow"></tbody>
+          </table>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-review btn-inline" id="writeReviewBtn">✍️ Write a Review</button>
+        </div>
+      </div>
+
+      <h2 class="reviews-heading">Reviews For This Product</h2>
+      <div id="commentMessage" class="message hidden"></div>
+      <div id="reviewsContainer"></div>
+    </div>
 
   </main>
 
@@ -85,6 +115,7 @@
     <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
   </footer>
 
+  <script src="/common/common.js"></script>
   <script src="/product/retrieve/script.js"></script>
 </body>
 </html>
