@@ -76,7 +76,7 @@
           <div class="stat-icon" style="background:#d4edda;">💰</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalRevenue">–</div>
-            <div class="stat-label">Total Revenue</div>
+            <div class="stat-label">Revenue (Completed)</div>
           </div>
         </div>
         <div class="stat-card">
@@ -147,14 +147,41 @@
             </select>
           </div>
 
+          <!-- Group By (what each row summarises) -->
+          <div class="filter-group">
+            <label class="filter-label">Summarise By</label>
+            <select id="groupBy" class="filter-input">
+              <option value="line">Order Lines (no grouping)</option>
+              <option value="order">Order</option>
+              <option value="product">Product (top sellers)</option>
+              <option value="product_type">Product Category</option>
+              <option value="member">Customer (spend per member)</option>
+              <option value="gender">Gender</option>
+              <option value="age_group">Age Group</option>
+              <option value="month">Month</option>
+            </select>
+          </div>
+
           <!-- Sort By -->
           <div class="filter-group">
             <label class="filter-label">Sort By</label>
             <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
-              <option value="customer_name">Customer Name (A–Z)</option>
+              <option value="order_date">Order Date</option>
+              <option value="total_amount">Total Amount</option>
+              <option value="order_count">Number of Orders</option>
+              <option value="quantity">Quantity Sold</option>
+              <option value="customer_name">Customer Name</option>
               <option value="status">Status</option>
+              <option value="group">Group Name</option>
+            </select>
+          </div>
+
+          <!-- Sort Direction -->
+          <div class="filter-group">
+            <label class="filter-label">Order</label>
+            <select id="sortDir" class="filter-input">
+              <option value="DESC">Highest / Latest / Z–A first</option>
+              <option value="ASC">Lowest / Earliest / A–Z first</option>
             </select>
           </div>
 
@@ -176,6 +203,18 @@
               <option value="COMPLETED">Completed</option>
               <option value="PACKING">Packing</option>
               <option value="CANCELLED">Cancelled</option>
+            </select>
+          </div>
+
+          <!-- Age Group -->
+          <div class="filter-group">
+            <label class="filter-label">Age Group</label>
+            <select id="ageGroup" class="filter-input">
+              <option value="">All Age Groups</option>
+              <option value="Under 25">Under 25</option>
+              <option value="25-34">25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45 and above">45 and above</option>
             </select>
           </div>
 
@@ -201,18 +240,11 @@
 
         <div class="table-wrapper">
           <table class="data-table" id="summaryTable">
-            <thead>
+            <thead id="summaryTableHead">
               <tr>
-                <th>Order ID</th>
-                <th>Order Date</th>
-                <th>Customer Name</th>
-                <th>Gender</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total Amount</th>
-                <th>Status</th>
+                <th>Order ID</th><th>Order Date</th><th>Customer Name</th><th>Gender</th>
+                <th>Product Name</th><th>Category</th><th>Qty</th><th>Unit Price</th>
+                <th>Total Amount</th><th>Status</th>
               </tr>
             </thead>
             <tbody id="summaryTableBody">
