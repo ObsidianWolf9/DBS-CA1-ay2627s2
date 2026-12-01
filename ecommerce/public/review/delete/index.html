@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Review – HydroMax Shop</title>
+  <link rel="stylesheet" href="/product/retrieve/style.css"/>
+  <link rel="stylesheet" href="/review/style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">💧</span>
+      <span>HydroMax Shop</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve" class="nav-link">Products</a>
+      <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+      <a href="/review/create" class="nav-link">Write a Review</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1 id="pageTitle">Delete Review</h1>
+      <p>Deleting a review also deletes every comment and reply on it</p>
+    </div>
+  </div>
+
+  <main class="main-content narrow">
+    <div id="message" class="message hidden"></div>
+
+    <div class="card">
+      <h2>Delete Review</h2>
+      <form id="deleteForm" novalidate>
+        <div class="form-group" style="max-width:260px;">
+          <label class="form-label" for="reviewId">Review Id</label>
+          <input class="form-input" type="number" id="reviewId" min="1"/>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-danger" id="deleteBtn">Delete</button>
+          <a href="/review/retrieve/all" class="btn btn-secondary">Back to My Reviews</a>
+        </div>
+      </form>
+      <div id="preview" class="preview hidden"></div>
+      <div id="confirmBox" class="confirm-box hidden">
+        <p id="confirmText" style="margin-bottom:12px;"></p>
+        <button class="btn btn-danger btn-sm" id="confirmYes">Yes, delete it</button>
+        <button class="btn btn-secondary btn-sm" id="confirmNo">Cancel</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
+  </footer>
+
+  <script src="/common/common.js"></script>
+  <script src="/review/delete/script.js"></script>
+</body>
+</html>
